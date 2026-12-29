@@ -1,0 +1,34 @@
+{
+  "__readme": [
+    "Basic Camera HAL v3 configuration."
+  ],
+
+  "hal_version": "3",
+  "cam_blit_copy": "DPU",
+  "cam_blit_csc": "DPU",
+  "hw_jpeg_enc": "mxc-jpeg-enc",
+
+  "camera_metadata": [
+    {
+      "camera_type": "back",
+      "camera_name": "ov5640",
+      "orientation": "0",
+      "mplane": "1",
+      "buffer_type": "dma",
+      "ActiveArrayWidth": "1920",
+      "ActiveArrayHeight": "1080",
+      "PixelArrayWidth": "1920",
+      "PixelArrayHeight": "1080",
+      "PhysicalWidth": "2.69",
+      "PhysicalHeight": "1.51",
+      "MaxWidth": "1920",
+      "MaxHeight": "1080",
+      "FocalLength": "4.22",
+      "MaxJpegSize": "4000000",
+      "MinFrameDuration": "33333333",
+      "MaxFrameDuration": "300000000",
+      "PreviewBuffers": 5,
+      "LibcameraBuffers": 5
+    }
+  ]
+}
