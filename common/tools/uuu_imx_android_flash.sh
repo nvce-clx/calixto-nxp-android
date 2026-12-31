@@ -901,6 +901,8 @@ if [ "${soc_name}" = imx95 ]; then
         bootloader_used_by_uuu=u-boot-${soc_name}-frdm-pro-uuu.imx
     elif [[ "${uboot_feature}" = *"verdin"* ]]; then
         bootloader_used_by_uuu=u-boot-${soc_name}-verdin-uuu.imx
+    elif [[ "${uboot_feature}" = *"optima-4gb"* ]]; then
+        bootloader_used_by_uuu=u-boot-${soc_name}-optima-4gb-uuu.imx
     fi
 fi
 
