@@ -1,7 +1,7 @@
 # This script fetches the NXP android source and adds the Calixto board sources.
 # Extract the NXP release package first, then source this script from the
 # directory that contains it:
-#   source calixto-nxp-manifest/calixto_android_setup.sh
+#   source calixto_android_setup.sh
 
 if [ "x$BASH_VERSION" = "x" ]; then
     echo "ERROR: script is designed to be sourced in a bash shell." >&2
@@ -11,14 +11,11 @@ fi
 calixto_android_setup()
 {
     local release=16.0.0_2.0.0
-    local manifest=calixto-android-$release.xml
+    local manifest_url=https://raw.githubusercontent.com/nvce-clx/calixto-nxp-manifest/calixto-android-16/calixto-android-$release.xml
     local nxp_script=$PWD/imx-android-$release/imx_android_setup.sh
     local builddir=$PWD/android_build
     local projects="vendor/nxp-opensource/imx-oei vendor/nxp-opensource/imx-sm vendor/nxp-opensource/uboot-imx vendor/nxp-opensource/kernel_imx device/calixto"
-    local manifest_dir untracked p retry
-
-    # retrieve path of the Calixto manifest
-    manifest_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+    local manifest untracked p retry
 
     if [ ! -f "$nxp_script" ]; then
         echo "ERROR: $nxp_script not found. Extract the NXP release package here first." >&2
@@ -36,6 +33,12 @@ calixto_android_setup()
         fi
     done
 
+    # download the Calixto manifest first, so a network problem shows up early
+    if ! manifest=$(curl -fsSL --connect-timeout 10 --retry 3 "$manifest_url") || [[ "$manifest" != *"</manifest>"* ]]; then
+        echo "ERROR: cannot download $manifest_url" >&2
+        return 1
+    fi
+
     echo "Step 1: run the NXP setup script, unmodified"
     # in a subshell, so its variables, cd and exit do not affect this script
     if ! ( unset WORKSPACE android_builddir REL_PACKAGE_DIR; source "$nxp_script" ); then
@@ -50,7 +53,7 @@ calixto_android_setup()
     echo "Step 2: add the Calixto sources"
     cd "$builddir" || return 1
     mkdir -p .repo/local_manifests
-    cp "$manifest_dir/$manifest" .repo/local_manifests/calixto.xml || return 1
+    printf '%s\n' "$manifest" > .repo/local_manifests/calixto.xml || return 1
 
     retry=0
     until repo sync -c --force-sync $projects; do
