@@ -39,7 +39,7 @@ calixto_android_setup()
         return 1
     fi
 
-    echo "Step 1: run the NXP setup script, unmodified"
+    echo "Step 1: run the NXP setup script"
     # in a subshell, so its variables, cd and exit do not affect this script
     if ! ( unset WORKSPACE android_builddir REL_PACKAGE_DIR; source "$nxp_script" ); then
         echo "ERROR: the NXP setup script failed. Calixto sources were not added." >&2
